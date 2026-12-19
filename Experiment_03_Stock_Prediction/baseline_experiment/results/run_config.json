@@ -1,0 +1,19 @@
+{
+  "seed": 20261027,
+  "outer_folds": 5,
+  "calibration_fraction": 0.25,
+  "coverage": 0.95,
+  "ridge_alpha": 10.0,
+  "epsilon": 1e-08,
+  "refs": {
+    "MAE": 1.104245,
+    "MAPE": 1.127963,
+    "WSMAPE": 39.065748
+  },
+  "python": "3.11.7",
+  "numpy": "1.26.4",
+  "pandas": "2.1.4",
+  "sklearn": "1.2.2",
+  "refit_after_calibration": false,
+  "test_predictions_created": false
+}

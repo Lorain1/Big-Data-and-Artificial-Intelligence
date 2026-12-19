@@ -1,0 +1,10 @@
+# Candidate dependencies inferred from imports, NOT a historical environment lock.
+# No package installation or compatibility test was run.
+numpy
+pandas
+opencv-python
+Pillow
+scipy
+scikit-image
+scikit-learn
+matplotlib

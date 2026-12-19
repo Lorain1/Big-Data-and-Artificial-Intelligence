@@ -1,0 +1,7 @@
+{
+  "selected": "V2",
+  "rule": "Lowest validation MAE; if relative difference <= 1%, choose LightGBM for simpler preprocessing and training. Holdout used only after selection. No mandatory V3.",
+  "validation_only": true,
+  "frozen_before_holdout": true,
+  "V3": "Not run: two formal model versions complete; no additional optimization authorized by a clear diagnostic necessity."
+}

@@ -1,0 +1,35 @@
+{
+  "model_sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+  "extractor_sha256": "42ddc40deb2dffd909673af6a19ffd110a32d3d5bfe1c8fe48ee6fc51ffb85d6",
+  "test_input_sha256": "f0fc8671e4ec78db6706ed4fcad28e359783d05338efa2f6417a1f88cc5f51a6",
+  "preprocess": {
+    "RGB": true,
+    "resize_short_side": 256,
+    "interpolation": "Pillow BILINEAR",
+    "center_crop": [
+      224,
+      224
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "dtype": "float32",
+    "scale": "/255"
+  },
+  "seed": 20261117,
+  "C": 0.001,
+  "class_weight": "balanced",
+  "dual": "auto",
+  "max_iter": 20000,
+  "train_cache_sha256": "4582b295a8c3e83ab3dbf26b898d06d2e2069e763747484a825e2cbfd63ce0dd",
+  "train_csv_sha256": "933ac5e50b20d759c4a4125d30be4876a4e01b71c4b05a9a25349bcfe2230a1b",
+  "sample_submission_sha256": "cd0b29373f2551ff6942d5290285eea0b1dfa016207b5bc2c4b621885d5be904",
+  "package_sha256": "85fc22a7963245c28a11aa961047f66ad80b8bfe6e90bca51e35339c5a13d063"
+}

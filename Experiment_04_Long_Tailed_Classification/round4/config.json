@@ -1,0 +1,23 @@
+{
+  "C": [
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "class_weight": [
+    null,
+    "balanced"
+  ],
+  "seeds": [
+    20261117,
+    20261118,
+    20261119
+  ],
+  "cv": "StratifiedKFold(5,shuffle=True)",
+  "pipeline": "Normalizer() -> fold-fitted StandardScaler() -> LinearSVC(dual=auto,max_iter=20000,random_state=seed)",
+  "std_ddof": 0,
+  "cache_sha256": "4582b295a8c3e83ab3dbf26b898d06d2e2069e763747484a825e2cbfd63ce0dd",
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "selection": "three-seed OOF mean, seed/fold variability, minority F1, generalization gap; retain old control unless evidence supports change"
+}

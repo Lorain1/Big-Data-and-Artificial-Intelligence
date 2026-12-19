@@ -1,0 +1,14 @@
+{
+  "url": "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/mobilenet/model/mobilenetv2-7.onnx",
+  "documentation": "https://github.com/onnx/models/blob/main/validated/vision/classification/mobilenet/README.md",
+  "preprocessing_source": "https://github.com/onnx/models/blob/main/validated/vision/classification/imagenet_preprocess.py",
+  "sha256": "c1c513582d56afceff8516c73804e484c81c6a830712ab6d682253f4a3cd042f",
+  "official_lfs_sha256_verified": true,
+  "bytes": 14246826,
+  "preprocessing": "RGB, shorter side 256 bilinear, center crop 224, float32 /255, mean [0.485,0.456,0.406], std [0.229,0.224,0.225]",
+  "frozen": true,
+  "feature_dim": 1280,
+  "runtime": "1.32.0",
+  "provider": "CPUExecutionProvider",
+  "feature_output": "mobilenetv20_features_pool0_fwd"
+}

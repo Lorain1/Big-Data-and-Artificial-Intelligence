@@ -1,0 +1,23 @@
+{
+  "seed": 20261027,
+  "outer_folds": 5,
+  "outer_calibration_fraction": 0.25,
+  "coverage": 0.95,
+  "ridge_alpha": 10.0,
+  "inner_folds": 3,
+  "candidates": {
+    "simple": "Previous close9 + ATR5/2, multiplicative conformal.",
+    "atr8": "Close9 + ATR8/2, multiplicative conformal; use all 8 observable true ranges.",
+    "additive": "Close9 + (ATR5/2 + q*close9); q is the 95% order statistic of normalized radius residuals.",
+    "adaptive": "Close9 + log-required-radius Ridge from 8 volatility features; multiplicative conformal.",
+    "compact": "6-feature midpoint Ridge plus adaptive radius Ridge trained on 3-fold out-of-fit midpoint residuals; multiplicative conformal."
+  },
+  "selection": "Use only outer proper-fit rows. Three inner folds each reserve 25% for calibration. Prefer candidates with all inner PICP >=90; choose largest mean inner Score, then lower mean WSMAPE. If none feasible, maximize minimum inner PICP, then mean Score. Fixed original candidate order breaks exact ties.",
+  "reporting": "All fixed candidates plus nested_selected and read-only prior Ridge. No further trials after seeing outer results.",
+  "refs": {
+    "MAE": 1.104245,
+    "MAPE": 1.127963,
+    "WSMAPE": 39.065748
+  },
+  "test_data_used": false
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/squeezenet/model/squeezenet1.1-7.onnx",
+  "sha256": "1eeff551a67ae8d565ca33b572fc4b66e3ef357b0eb2863bb9ff47a918cc4088",
+  "feature_node": "squeezenet0_concat7",
+  "preprocess": "RGB bilinear resize 224x224, /255, ImageNet mean/std; final fire concat global average pooling",
+  "weights_frozen": true
+}

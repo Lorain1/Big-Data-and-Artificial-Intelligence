@@ -1,0 +1,97 @@
+{
+  "seeds": [
+    20261117,
+    20261118,
+    20261119
+  ],
+  "configs": [
+    {
+      "model": "svm",
+      "C": 0.001,
+      "weight": null
+    },
+    {
+      "model": "svm",
+      "C": 0.001,
+      "weight": "balanced"
+    },
+    {
+      "model": "svm",
+      "C": 0.01,
+      "weight": null
+    },
+    {
+      "model": "svm",
+      "C": 0.01,
+      "weight": "balanced"
+    },
+    {
+      "model": "svm",
+      "C": 0.03,
+      "weight": null
+    },
+    {
+      "model": "svm",
+      "C": 0.03,
+      "weight": "balanced"
+    },
+    {
+      "model": "svm",
+      "C": 0.1,
+      "weight": null
+    },
+    {
+      "model": "svm",
+      "C": 0.1,
+      "weight": "balanced"
+    },
+    {
+      "model": "lr",
+      "C": 0.01,
+      "weight": null
+    },
+    {
+      "model": "lr",
+      "C": 0.01,
+      "weight": "balanced"
+    },
+    {
+      "model": "lr",
+      "C": 0.1,
+      "weight": null
+    },
+    {
+      "model": "lr",
+      "C": 0.1,
+      "weight": "balanced"
+    },
+    {
+      "model": "lr",
+      "C": 1.0,
+      "weight": null
+    },
+    {
+      "model": "lr",
+      "C": 1.0,
+      "weight": "balanced"
+    }
+  ],
+  "preprocessing": "Normalizer L2 -> fold-fitted StandardScaler",
+  "lr": "lbfgs multinomial default L2 via l1_ratio=0, max_iter=5000",
+  "selection": "highest original-seed OOF per family; ties lower fold_std; compare minority F1 and stability before confirming",
+  "quota": [
+    56,
+    100,
+    42,
+    10,
+    24,
+    13,
+    18,
+    8,
+    75,
+    32
+  ],
+  "quota_objective": "sum p_ic/(10*n_c), n_c=q_c",
+  "quota_scope": "pooled OOF; exploratory transductive diagnostic, not independent holdout",
+  "cache_sha256": "53619181fc04a1f6d53239475e53dca91c6e947ad4b178966a1e7aeba40feb6a"
+}

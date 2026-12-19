@@ -1,0 +1,15 @@
+# Draft: versions below come from preserved environment records/vendor metadata.
+# No clean install or compatibility test was run. This is NOT a new unified environment.
+numpy==2.4.6
+pandas==3.0.3
+Pillow==12.3.0
+scikit-learn==1.9.0
+onnxruntime==1.32.0
+joblib==1.5.3
+threadpoolctl==3.5.0
+scikit-image==0.26.0
+onnx==1.23.2
+ml_dtypes==0.7.0
+# Imported by round2/download_model; exact historical versions not preserved:
+scipy
+requests

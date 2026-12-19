@@ -1,0 +1,30 @@
+import json,numpy as np,pandas as pd
+from pathlib import Path
+R=Path(__file__).resolve().parent
+rs=json.loads((R/'results.json').read_text('utf-8')); ag=json.loads((R/'aggregate.json').read_text('utf-8')); old=json.loads((R.parent/'round3/results.json').read_text('utf-8')); base=[a for a in old if a['name']=='svm_C0.001_balanced']; rec=[a for a in rs if a['name']=='svm_C0.001_balanced']; source=json.loads((R/'model_source.json').read_text('utf-8'))
+classes=['airplane','automobile','bird','cat','deer','dog','frog','horse','ship','truck']
+def mean(rows,k): return float(np.mean([a[k] for a in rows]))
+L=['# 第四轮：MobileNetV2冻结特征对照','','## 推荐结论','在本轮实用筛选规则下，推荐将候选替换为MobileNetV2 1280维冻结特征 + L2 Normalizer → StandardScaler → LinearSVC(C=0.001,class_weight=balanced)。它三种子OOF为0.4666/0.4501/0.4512，均值0.4560±0.0076，较SqueezeNet增加0.0102，两个种子提高，少数类平均F1明显提高。收益刚超过0.01门槛，不能解释为统计显著性或确定的测试收益。保留SqueezeNet作为回退对照。','MobileNet C=0.003 balanced均分最高0.4579，但种子标准差0.0231、最差种子0.4316、训练接近完全拟合；不因多出的0.0019均分选择它。C=0.001 balanced的种子标准差0.0076、最差种子0.4501，稳定性更好。','','## 来源、特征及运行环境','权重来自[ONNX官方模型仓库](https://github.com/onnx/models/blob/main/validated/vision/classification/mobilenet/model/mobilenetv2-7.onnx)，为ImageNet预训练MobileNetV2 1.0（MXNet来源、opset 7），大小14,246,826字节。下载文件SHA256与官方仓库LFS指针逐字匹配：','`'+source['sha256']+'`','初次请求raw域名README发生TLS EOF错误，随后从官方media域名下载成功，并通过联网读取官方LFS指针核验；没有采用第三方随机权重。完整下载与特征提取代码已保存。','按[官方预处理示例](https://github.com/onnx/models/blob/main/validated/vision/classification/imagenet_preprocess.py)使用RGB、短边双线性缩放256、中心裁剪224×224、float32、/255及ImageNet均值[0.485,0.456,0.406]和标准差[0.229,0.224,0.225]。实际模型输入[1,3,224,224]；取分类卷积之前GlobalAveragePool节点mobilenetv20_features_pool0_fwd，输出[1,1280,1,1]，展平1280维，不使用1000类分类概率。裁去分类头及无用参数，ONNX checker通过。','所有参数及BatchNorm统计固定。仅对train.csv指定的378张训练图提取一次，缓存含ID、模型哈希、378×1280 float32特征。推理仅CPUExecutionProvider、4线程；CV线程上限2。Python 3.14.6、ONNX Runtime 1.32.0、onnx 1.23.2（复用vendor）、scikit-learn 1.9.0、Pillow 12.3.0、NumPy 2.4.6。未安装PyTorch或其他大型框架。','公平性边界：SqueezeNet使用原有直接缩放224缓存；MobileNet遵循其官方缩放256+中心裁剪规范。分类器、划分相同，但像素裁剪方式不同，因此对比的是两套预训练特征流程，不能把全部差异纯归因于骨干结构。','','## CV设置','仅C={0.0003,0.001,0.003} × weight={None,balanced}，3种子，共18组5折CV、90次拟合。所有folds与第三轮保存划分逐样本断言相等。Normalizer逐样本L2归一化，StandardScaler仅在训练折拟合，LinearSVC沿用dual=auto、max_iter=20000、random_state=seed，balanced权重仅由训练折标签计算。冻结特征是无本数据拟合的逐图操作，可在CV前统一缓存。','折/种子标准差均ddof=0；gap=训练折Macro-F1均值−验证折Macro-F1均值。少数类均值=猫、狗、青蛙、马四类F1平均值。未使用测试图、测试标签、测试分布、外部CIFAR标签；无测试预测或正式提交。','','## 六组参数汇总','|MobileNet参数|20261117|20261118|20261119|OOF均值±种子标准差|少数类F1均值|训练均值|gap均值|','|---|---:|---:|---:|---:|---:|---:|---:|']
+for a in ag:
+ rr=[r for r in rs if r['name']==a['name']]
+ L.append('|'+a['name']+'|'+'|'.join(f"{r['oof']:.4f}" for r in rr)+'|'+f"{a['oof_mean']:.4f}±{a['oof_std']:.4f}|{a['minority_mean']:.4f}|{a['train_mean']:.4f}|{a['gap_mean']:.4f}|")
+L+=['','## 推荐方案逐种子对照','|种子|SqueezeNet OOF|MobileNet OOF|差值|Squeeze少数类F1|Mobile少数类F1|Squeeze gap|Mobile gap|','|---|---:|---:|---:|---:|---:|---:|---:|']
+comp=[]
+for b,m in zip(base,rec):
+ a={'seed':b['seed'],'squeeze_oof':b['oof'],'mobile_oof':m['oof'],'delta':m['oof']-b['oof'],'squeeze_minority':b['minority_f1'],'mobile_minority':m['minority_f1'],'squeeze_gap':b['gap'],'mobile_gap':m['gap']}; comp.append(a)
+ L.append('|'+str(a['seed'])+'|'+'|'.join(f'{v:.4f}' for k,v in a.items() if k!='seed')+'|')
+pd.DataFrame(comp).to_csv(R/'backbone_comparison.csv',index=False)
+L+=['','## 四项替换条件核对',f"1. 三种子平均OOF提高{mean(rec,'oof')-mean(base,'oof'):.6f}，达到≥0.01。该差值仅比门槛高约0.00023，对有限样本选择较敏感。",'2. 20261117与20261118提高；20261119略降，满足至少两个种子提高。',f"3. 少数类平均F1从{mean(base,'minority_f1'):.4f}提高到{mean(rec,'minority_f1'):.4f}，三个种子的少数类均值均提高；不意味着每一个少数类别都改善。",f"4. 训练均值从{mean(base,'train_mean'):.4f}升至{mean(rec,'train_mean'):.4f}，gap从{mean(base,'gap'):.4f}增至{mean(rec,'gap'):.4f}（+{mean(rec,'gap')-mean(base,'gap'):.4f}）。训练拟合更强，但gap均值只小幅增加且各种子增减不一致，OOF均值上升、种子波动基本相当；本轮未见明显加剧的过拟合证据，判断为通过。仍有较大泛化差距，不能声称解决过拟合。",'以上4项支持实用层面的候选替换，不作统计显著性检验。三个种子共享同一378张图片，重复划分与6组选择均有相关性和选择偏差；没有独立验证集。','','## 全部CV折指标（含复用Squeeze基准）','|骨干|种子|参数|折1|折2|折3|折4|折5|折均值±标准差|训练均值|gap|','|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+for backbone,rows in [('MobileNet',rs),('SqueezeNet',base)]:
+ for r in rows: L.append(f"|{backbone}|{r['seed']}|{r['name']}|"+'|'.join(f'{v:.4f}' for v in r['fold_scores'])+'|'+f"{r['fold_mean']:.4f}±{r['fold_std']:.4f}|{r['train_mean']:.4f}|{r['gap']:.4f}|")
+L+=['','## 推荐方案与Squeeze基准各类F1','|类别|Squeeze 17/18/19|Mobile 17/18/19|Squeeze均值|Mobile均值|','|---|---|---|---:|---:|']
+for i,c in enumerate(classes):
+ v=[b['class_f1'][i] for b in base]; w=[m['class_f1'][i] for m in rec]
+ L.append('|'+c+'|'+'/'.join(f'{x:.4f}' for x in v)+'|'+'/'.join(f'{x:.4f}' for x in w)+f'|{np.mean(v):.4f}|{np.mean(w):.4f}|')
+L+=['','## 所有MobileNet方案各类F1和混淆矩阵','类别顺序0飞机、1汽车、2鸟、3猫、4鹿、5狗、6青蛙、7马、8船、9卡车；混淆矩阵行=真实、列=预测。']
+for r in rs:
+ L+=['',f"### {r['seed']} {r['name']}",'各类F1：'+', '.join(f'{i}:{v:.4f}' for i,v in enumerate(r['class_f1'])),'```text']+[' '.join(f'{v:3}' for v in row) for row in r['confusion']]+['```']
+L+=['','## 复现与交付','项目根目录依次运行 python "第四次作业/round4/download_model.py"、python "第四次作业/round4/extract_features.py"、python "第四次作业/round4/run_round4.py"、python "第四次作业/round4/make_report.py"。模型与缓存已在本地；下载脚本存在文件则只核验SHA256，特征脚本存在缓存则只验证并复用，不重复前向传播。','model_source.json记录来源/哈希/预处理；mobilenet_features.npz是378×1280训练缓存；mobilenetv2-7.onnx为原权重；mobilenet_feature_extractor.onnx为裁剪后模型。results.json、summary.csv、aggregate.csv保存完整CV结果，*_oof.csv和*_scores.npz保留ID、折号、预测及决策分数，*_class_f1.csv、*_confusion.csv为逐类结果。backbone_comparison.csv为逐种子对照；checks.json核验18组OOF/折指标/混淆矩阵、缓存不变、无拟合警告。Squeeze基准直接复用round3/results.json，未重复计算。','本轮结束并停止，等待后续指令。']
+(R/'ROUND4_REPORT.md').write_text('\n'.join(L),encoding='utf-8')
+(R/'recommendation.json').write_text(json.dumps({'backbone':'MobileNetV2','C':.001,'class_weight':'balanced','mean_oof':mean(rec,'oof'),'delta_vs_squeeze':mean(rec,'oof')-mean(base,'oof'),'minority_mean':mean(rec,'minority_f1'),'gap_delta':mean(rec,'gap')-mean(base,'gap')},indent=2),encoding='utf-8')
+print((R/'recommendation.json').read_text())

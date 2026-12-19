@@ -1,0 +1,19 @@
+{
+  "seeds": [
+    20261117,
+    20261118,
+    20261119
+  ],
+  "cv": "StratifiedKFold(5,shuffle=True); assert equal round3/round4 saved folds",
+  "C": 0.001,
+  "class_weight": "balanced",
+  "pipeline": "Normalizer L2 -> fold-fitted StandardScaler -> LinearSVC(dual=auto,max_iter=20000,random_state=seed)",
+  "std_ddof": 0,
+  "cache_sha256": "3d721386000375082883d3d554fe02722cae225b29113f95de701979b112c438",
+  "selection": {
+    "mean_oof_delta_min": 0.005,
+    "improved_seeds_min": 2,
+    "minority_no_obvious_deterioration": true
+  },
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]"
+}

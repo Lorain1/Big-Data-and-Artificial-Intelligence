@@ -1,0 +1,27 @@
+{
+  "seed": 20261117,
+  "cv": "StratifiedKFold(5,shuffle=True)",
+  "std_ddof": 0,
+  "hog": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      4,
+      4
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "channel_axis": -1,
+    "block_norm": "L2-Hys"
+  },
+  "C": [
+    0.1,
+    1
+  ],
+  "weights": [
+    null,
+    "balanced"
+  ],
+  "test_predictions": false
+}

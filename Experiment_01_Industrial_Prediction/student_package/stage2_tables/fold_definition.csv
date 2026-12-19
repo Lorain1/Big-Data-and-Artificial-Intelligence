@@ -1,0 +1,4 @@
+﻿fold,month,validation_start,eligible_train_rows,excluded_unmatured_rows,validation_rows,history_pool_rows,history_latest_end
+A,2024-08,2024-08-01,1490,1,313,1490,2024-07-31 23:37:00
+B,2024-09,2024-09-01,1803,1,288,1803,2024-08-31 23:06:00
+C,2024-10,2024-10-01,2091,1,333,2091,2024-09-30 22:14:00
