@@ -22,12 +22,10 @@ import os
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'src'))
 from history_support import private_root_from_environment, mapped_legacy_path, verify_history
-DATA = private_root_from_environment()
-BASE = DATA/'baseline_experiment'
-OUTPUT = Path(os.environ['COURSE_STOCK_HISTORY_OUTPUT']).resolve()
-OUTPUT.mkdir(parents=True, exist_ok=True)
-sys.path.insert(0, str(BASE))
-import run_baselines as original
+DATA = None
+BASE = None
+OUTPUT = None
+original = None
 
 
 def sha(b):
@@ -122,6 +120,17 @@ def original_contract_check(train):
 
 
 def main():
+    global DATA, BASE, OUTPUT, original
+    DATA = private_root_from_environment()
+    BASE = DATA/'baseline_experiment'
+    output_value = os.environ.get('COURSE_STOCK_HISTORY_OUTPUT')
+    if not output_value:
+        raise RuntimeError('历史模式需要设置环境变量 COURSE_STOCK_HISTORY_OUTPUT')
+    OUTPUT = Path(output_value).resolve()
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(BASE))
+    import run_baselines as original_module
+    original = original_module
     verify_history(DATA)
     before=protected_hashes()
     # Verify prior source/results still match the recorded stability-run manifest.
